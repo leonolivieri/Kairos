@@ -63,42 +63,42 @@
                     <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
                         
                         <li class="nav-item">
-                            <a class="nav-link active" href="#home">Início</a>
+                            <a class="nav-link active text-nowrap" href="#home">Início</a>
                         </li>
                         
                         <li class="nav-item">
-                            <a class="nav-link" href="#desafios">Desafios</a>
+                            <a class="nav-link text-nowrap" href="#desafios">Desafios</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="#sobre">A Kairós</a>
+                            <a class="nav-link text-nowrap" href="#sobre">A Kairós</a>
                         </li>
                         
                         <li class="nav-item">
-                            <a class="nav-link" href="#manifesto">Manifesto</a>
+                            <a class="nav-link text-nowrap" href="#manifesto">Manifesto</a>
                         </li>
                         
                         <li class="nav-item">
-                            <a class="nav-link" href="#diferenciais">Diferenciais</a>
+                            <a class="nav-link text-nowrap" href="#diferenciais">Diferenciais</a>
                         </li>
                         
                         <li class="nav-item">
-                            <a class="nav-link" href="#solucoes">Soluções</a>
+                            <a class="nav-link text-nowrap" href="#solucoes">Soluções</a>
                         </li>
                         
                         <li class="nav-item">
-                            <a class="nav-link" href="#faq">FAQ</a>
+                            <a class="nav-link text-nowrap" href="#faq">FAQ</a>
                         </li>
                         
                         <li class="nav-item me-3">
-                            <a class="nav-link" href="#contato">Contato</a>
+                            <a class="nav-link text-nowrap" href="#contato">Contato</a>
                         </li>
                         
-                        <li class="nav-item mt-3 mt-lg-0">
+                        <li class="nav-item mt-3 mt-lg-0 flex-shrink-0">
                             <a href="https://www.bitrix24.com.br/create.php?p=25860059" 
                             target="_blank" 
                             rel="noindex nofollow"
-                            class="btn-nav-cta text-decoration-none">
+                            class="btn-nav-cta text-decoration-none text-nowrap flex-shrink-0">
                                 <i class="bi bi-lightning-charge-fill"></i>
                                 <span>Crie sua conta grátis</span>
                             </a>
