@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title><?php echo $titulo_pagina; ?> | Kairós Ventures</title>
-        <meta name="description" content="Kairós Ventures: Parceiro Oficial Bitrix24. Transformação Digital, Implementação de CRM de vendas, Intranet e Automação de Processos com Inteligência Artificial.">
+        <meta name="description" content="Bitrix24 Official Bronze Partner. Arquitetura de CRM, integrações ERP/API e automação de vendas B2B para escalar sua operação sem gargalo de dados.">
 
         <meta name="keywords" content="
             São José do Rio Pardo, São João da Boa Vista, Mogi Guaçu, Poços de Caldas,
@@ -19,8 +19,8 @@
         <meta name="author" content="Kairós Ventures & Talk Consulting">
         <meta name="robots" content="index, follow">
 
-        <meta property="og:title" content="Kairós Ventures | Especialistas em Bitrix24 e Processos">
-        <meta property="og:description" content="Leve sua empresa para o próximo nível. Consultoria especializada em CRM de vendas e Automação em São José do Rio Pardo.">
+        <meta property="og:title" content="Kairós Ventures | Arquitetura de CRM e Automação de Vendas B2B">
+        <meta property="og:description" content="Bitrix24 Official Bronze Partner. Arquitetura de CRM, integrações ERP/API e automação comercial B2B sem gargalo de dados.">
         <meta property="og:image" content="assets/logo.png"> <meta property="og:url" content="https://www.kairosventures.com.br">    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
         
@@ -42,7 +42,7 @@
             "addressRegion": "SP"
             }
         },
-        "description": "Implementação e consultoria de CRM Bitrix24 para gestão de vendas e relacionamento com o cliente."
+        "description": "Arquitetura de CRM Bitrix24, integrações ERP/API e automação de vendas B2B sem gargalo de dados."
         }
         </script>    
     </head>

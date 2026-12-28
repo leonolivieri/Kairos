@@ -91,7 +91,9 @@ $estado_sede = "SP";
 // 3. ROTAS DE CONTEÚDO (Visualização de Artigo Único)
 // =================================================================================
 $tipo_conteudo = 'cidade'; // Padrão
-$titulo_pagina = "Consultoria Bitrix24 em " . $cidade_exibicao;
+$titulo_pagina = ($slug_url !== 'padrao')
+    ? "Arquitetura de CRM e Automação de Vendas B2B sem Gargalo de Dados em " . $cidade_exibicao
+    : "Arquitetura de CRM e Automação de Vendas B2B sem Gargalo de Dados";
 $conteudo_view = [];
 
 if (isset($_GET['artigo']) && !empty($_GET['artigo'])) {

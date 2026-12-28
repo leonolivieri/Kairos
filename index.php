@@ -49,18 +49,18 @@
                             </div>
 
                             <h1 class="display-4 fw-bold text-white mb-4" style="line-height: 1.1;">
-                                Sua Gestão Comercial<br>
-                                e Projetos Organizados<br>
-                                <span class="text-kairos-gold">em um só lugar.</span>
+                                Arquitetura de CRM e<br>
+                                Automação de Vendas B2B<br>
+                                <span class="text-kairos-gold">sem Gargalo de Dados.</span>
                             </h1>
 
                             <p class="lead text-white-50 mb-5" style="max-width: 500px;">
-                                Consultoria Especializada em <strong>Bitrix24</strong>. Implementamos o <strong>CRM de vendas</strong>, <strong>Automação de WhatsApp</strong> e <strong>Gestão de Tarefas</strong> para sua empresa parar de depender de processos manuais.
+                                Engenharia e consultoria especializada em <strong>Bitrix24</strong>. Estruturamos <strong>arquitetura de dados no CRM</strong>, <strong>integrações via API/ERP</strong> e <strong>automação comercial B2B</strong> para operações de alta complexidade escalarem sem silos ou retrabalho manual.
                             </p>
                             <div class="d-flex flex-column flex-sm-row gap-3">
                                 <a href="https://kairosventures.bitrix24.com.br/~sN0I6" target="_blank" 
                                 class="btn btn-lg px-4 fw-bold shadow-lg d-flex align-items-center justify-content-center btn-kairos-gold">
-                                    <i class="bi bi-calendar-check me-2"></i> Agendar Diagnóstico
+                                    <i class="bi bi-calendar-check me-2"></i> Agendar Diagnóstico Técnico
                                 </a>
                                 
                                 <a href="https://www.bitrix24.com.br/create.php?p=25860059" target="_blank" rel="noindex nofollow"
@@ -92,7 +92,7 @@
                                 <div class="d-flex align-items-center mb-3 p-2 rounded" style="background: rgba(0,0,0,0.3);">
                                     <div class="bg-primary rounded p-2 me-3"><i class="bi bi-people-fill text-white"></i></div>
                                     <div>
-                                        <h6 class="text-white mb-0">CRM & Vendas</h6>
+                                        <h6 class="text-white mb-0">Arquitetura de CRM</h6>
                                         <small class="text-success"><i class="bi bi-arrow-up"></i> +32% Conversão</small>
                                     </div>
                                 </div>
@@ -100,7 +100,7 @@
                                 <div class="d-flex align-items-center mb-3 p-2 rounded" style="background: rgba(0,0,0,0.3);">
                                     <div class="bg-warning rounded p-2 me-3"><i class="bi bi-kanban-fill text-dark"></i></div>
                                     <div>
-                                        <h6 class="text-white mb-0">Gestão de Projetos</h6>
+                                        <h6 class="text-white mb-0">Integrações & Dados</h6>
                                         <small class="text-white-50">Sincronizado via Kairós Infra</small>
                                     </div>
                                 </div>
@@ -108,7 +108,7 @@
                                 <div class="d-flex align-items-center p-2 rounded" style="background: rgba(0,0,0,0.3);">
                                     <div class="bg-success rounded p-2 me-3"><i class="bi bi-whatsapp text-white"></i></div>
                                     <div>
-                                        <h6 class="text-white mb-0">Automação WhatsApp</h6>
+                                        <h6 class="text-white mb-0">Automação WhatsApp B2B</h6>
                                         <small class="text-white-50">Bot Ativo 24/7</small>
                                     </div>
                                 </div>
