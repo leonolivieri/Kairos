@@ -57,14 +57,14 @@
                             <p class="lead text-white-50 mb-5" style="max-width: 500px;">
                                 Engenharia e consultoria especializada em <strong>Bitrix24</strong>. Estruturamos <strong>arquitetura de dados no CRM</strong>, <strong>integrações via API/ERP</strong> e <strong>automação comercial B2B</strong> para operações de alta complexidade escalarem sem silos ou retrabalho manual.
                             </p>
-                            <div class="d-flex flex-column flex-sm-row flex-wrap gap-3">
+                            <div class="d-flex flex-column flex-sm-row flex-wrap flex-lg-nowrap gap-2 gap-xl-3">
                                 <a href="https://kairosventures.bitrix24.com.br/~sN0I6" target="_blank" 
-                                class="btn btn-lg px-4 fw-bold shadow-lg d-flex align-items-center justify-content-center btn-kairos-gold text-nowrap flex-shrink-0">
+                                class="btn btn-lg fs-6 px-3 py-2 fw-bold shadow-lg d-flex align-items-center justify-content-center btn-kairos-gold text-nowrap flex-shrink-0">
                                     <i class="bi bi-calendar-check me-2"></i> Agendar Diagnóstico Técnico
                                 </a>
                                 
                                 <a href="https://www.bitrix24.com.br/create.php?p=25860059" target="_blank" rel="noindex nofollow"
-                                class="btn btn-outline-light btn-lg px-4 d-flex align-items-center justify-content-center text-nowrap flex-shrink-0">
+                                class="btn btn-outline-light btn-lg fs-6 px-3 py-2 d-flex align-items-center justify-content-center text-nowrap flex-shrink-0">
                                     <i class="bi bi-play-circle me-2"></i> Testar Grátis
                                 </a>
                             </div>
