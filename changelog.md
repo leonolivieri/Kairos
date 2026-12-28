@@ -3,6 +3,15 @@
 Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [v2.9] - 28-12-2026
+### Pivotamento B2B da Hero Section, SEO & Responsividade
+- **Hero Section (`index.php`):** Refatoração do posicionamento para autoridade B2B (Arquitetura de CRM, Integrações API/ERP e Automação Comercial), com `<h1>` em 3 linhas e proteção `text-nowrap` em "Vendas B2B".
+- **CTAs & Layout (`index.php`):** Ajuste responsivo dos botões (`Agendar Diagnóstico Técnico` e `Testar Grátis`) com `flex-wrap flex-lg-nowrap`, `px-3 py-2` e `text-nowrap` para permanecerem lado a lado e alinhados no desktop.
+- **Card Lateral (`index.php`):** Atualização dos itens do card `Kairós OS v.2.0` (`Arquitetura de CRM`, `Integrações & Dados` e `Automação WhatsApp B2B`).
+- **Menu Superior (`includes/header.php`):** Aplicação de `text-nowrap` e `flex-shrink-0` nos links de navegação (`A Kairós`) e no CTA (`Crie sua conta grátis`) para eliminar quebras de linha.
+- **SEO & Engine (`engine.php` / `includes/header.php`):** Atualização dinâmica de `<title>`, `<meta name="description">`, Open Graph (`og:title`, `og:description`) e `JSON-LD` para o posicionamento B2B.
+- **Deploy:** Sincronizado no GitHub (`eadc9d2`, branch `main`) e publicado em produção via Gerenciador de Arquivos da Hostinger (`public_html`).
+
 ## [v2.8] - 03-03-2026
 ### Inteligência de Infraestrutura e Autoprovisionamento (Self-Healing)
 - **Infraestrutura:** Transição do servidor terminal (8080) para Apache/XAMPP (8081) com suporte a arquivos de configuração distribuídos [cite: 2026-03-03].
