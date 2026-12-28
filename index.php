@@ -48,9 +48,9 @@
                                 <i class="bi bi-crosshair"></i> Atendendo empresas de <strong><?php echo $cidade_exibicao; ?></strong>
                             </div>
 
-                            <h1 class="display-4 fw-bold text-white mb-4" style="line-height: 1.1;">
+                            <h1 class="display-4 fw-bold text-white mb-4" style="font-size: clamp(2rem, 2.8vw, 2.75rem); line-height: 1.15;">
                                 Arquitetura de CRM e<br>
-                                Automação de Vendas B2B<br>
+                                Automação de <span class="text-nowrap">Vendas B2B</span><br>
                                 <span class="text-kairos-gold">sem Gargalo de Dados.</span>
                             </h1>
 
