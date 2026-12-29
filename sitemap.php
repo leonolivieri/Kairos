@@ -1,7 +1,7 @@
 <?php
 // sitemap.php versão 2.70 - Atualizado em 2024-06-15
 // Define que este arquivo é um XML, não uma página HTML
-header("Content-type: text/xml");
+header('Content-Type: application/xml; charset=utf-8');
 //Usa o seu protocolo de conexão local/produção para definir a URL base do site, garantindo que o sitemap funcione corretamente em ambos os ambientes.
 require_once 'conexao.php';
 
@@ -27,6 +27,7 @@ $cidades_estrategicas = [
     'aguas-da-prata' => 'Águas da Prata',
     'pocos'          => 'Poços de Caldas',
     'guaxupe'        => 'Guaxupé',
+    'guaranesia'     => 'Guaranésia',
     'juruaia'        => 'Juruaia (Polo Têxtil)',
     'pirassununga'   => 'Pirassununga'
 ];

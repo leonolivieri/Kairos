@@ -86,14 +86,27 @@ if (array_key_exists($slug_url, $cidades_estrategicas)) {
 // =================================================================================
 $ano_atual = date('Y');
 $estado_sede = "SP";
+$meses_pt = [
+    '01' => 'Jan', '02' => 'Fev', '03' => 'Mar', '04' => 'Abr',
+    '05' => 'Mai', '06' => 'Jun', '07' => 'Jul', '08' => 'Ago',
+    '09' => 'Set', '10' => 'Out', '11' => 'Nov', '12' => 'Dez'
+];
 
 // =================================================================================
 // 3. ROTAS DE CONTEÚDO (Visualização de Artigo Único)
 // =================================================================================
 $tipo_conteudo = 'cidade'; // Padrão
-$titulo_pagina = ($slug_url !== 'padrao')
-    ? "Arquitetura de CRM e Automação de Vendas B2B sem Gargalo de Dados em " . $cidade_exibicao
-    : "Arquitetura de CRM e Automação de Vendas B2B sem Gargalo de Dados";
+$base_canonical = "https://kairosventures.com.br";
+$titulo_pagina = "Sistemas Web sob Medida, Sites e Bitrix24 Essencial em " . $cidade_exibicao;
+
+if ($slug_url !== 'padrao' && array_key_exists($slug_url, $cidades_estrategicas)) {
+    $descricao_pagina = "Sistemas web sob medida (PHP/MySQL), sites rápidos e Bitrix24 Essencial em " . $cidade_exibicao . ". 40+ anos de experiência em TI.";
+    $canonical_url = $base_canonical . "/?cidade=" . rawurlencode($slug_url);
+} else {
+    $descricao_pagina = "Sistemas web sob medida (PHP/MySQL), sites rápidos com SEO local e Bitrix24 Essencial para PMEs. 40+ anos de experiência em TI.";
+    $canonical_url = $base_canonical . "/";
+}
+
 $conteudo_view = [];
 
 if (isset($_GET['artigo']) && !empty($_GET['artigo'])) {
@@ -112,6 +125,37 @@ if (isset($_GET['artigo']) && !empty($_GET['artigo'])) {
                 $titulo_pagina = $artigo['titulo_popular'] . " em " . $cidade_exibicao;
             } else {
                 $titulo_pagina = $artigo['titulo_popular'];
+            }
+
+            // Canonical e meta description dinâmicas para o artigo
+            $canonical_url = $base_canonical . "/?artigo=" . rawurlencode($artigo['slug']);
+
+            $fonte_resumo = '';
+            if (!empty($artigo['resumo'])) {
+                $fonte_resumo = $artigo['resumo'];
+            } elseif (!empty($artigo['titulo_tecnico'])) {
+                $fonte_resumo = $artigo['titulo_tecnico'];
+            } elseif (!empty($artigo['conteudo'])) {
+                $fonte_resumo = $artigo['conteudo'];
+            }
+
+            $texto_limpo = trim(preg_replace('/\s+/', ' ', strip_tags($fonte_resumo)));
+            if ($texto_limpo !== '') {
+                $limite_desc = 145;
+                $len_fn = function_exists('mb_strlen') ? 'mb_strlen' : 'strlen';
+                $sub_fn = function_exists('mb_substr') ? 'mb_substr' : 'substr';
+                $rpos_fn = function_exists('mb_strrpos') ? 'mb_strrpos' : 'strrpos';
+
+                if ($len_fn($texto_limpo) > $limite_desc) {
+                    $corte = $sub_fn($texto_limpo, 0, $limite_desc);
+                    $ultimo_espaco = $rpos_fn($corte, ' ');
+                    if ($ultimo_espaco !== false && $ultimo_espaco > 80) {
+                        $corte = $sub_fn($corte, 0, $ultimo_espaco);
+                    }
+                    $descricao_pagina = rtrim($corte, ".,;:- ") . '...';
+                } else {
+                    $descricao_pagina = $texto_limpo;
+                }
             }
         }
     } catch (PDOException $e) {}

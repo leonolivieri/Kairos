@@ -3,6 +3,25 @@
 Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [v3.1] - 29-12-2026
+### SEO Técnico Dinâmico: Meta Description, Canonical, Open Graph & Sitemap XML
+- **Engine (`engine.php`):** Criação das variáveis dinâmicas `$descricao_pagina` (única por URL, até ~150 caracteres para evitar corte no WhatsApp, Google e Bing — com resumo/subtítulo/conteúdo truncado sem quebrar palavras em artigos) e `$canonical_url` (sem `www.`, em `https://`, suportando Home, `?cidade=` e `?artigo=`).
+- **Header (`includes/header.php`):** `<meta name="description">`, `<meta property="og:description">`, `<link rel="canonical">` e `<meta property="og:url">` conectados às variáveis dinâmicas com escape `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')`.
+- **Sitemap (`sitemap.php`):** Cabeçalho atualizado para `Content-Type: application/xml; charset=utf-8` antes de qualquer saída XML e inclusão de `guaranesia` (`?cidade=guaranesia`).
+- **Preservado:** `conexao.php`, `script.js`, `index.php`, `includes/footer.php`, queries SQL, `msvalidate.01`, `google-site-verification`, links Bitrix24 (`p=25860059`), `$meses_pt`, `$cidade_exibicao` e `$lista_insights`.
+
+## [v3.0] - 28-12-2026
+### Pivotagem de Posicionamento PME: Microssistemas Web PHP/MySQL, Sites & SEO Local e Bitrix24 Essencial
+- **Posicionamento & Copy (`index.php`):** Foco em PMEs com soluções simples, acessíveis e de entrega rápida, destacando **40+ anos de experiência em TI** (do DOS/Delphi à web moderna em PHP/MySQL) e preservando a frase-âncora *"Seu ERP cuida do fiscal; nós cuidamos do crescimento."* e a herança **Talk Consulting** (CNPJ/faturamento e segurança de dados).
+- **Remoções:** Eliminados rótulos e termos fora do foco v3.0 (`CPO as a Service`, `Bot Ativo 24/7`, `Automação de WhatsApp`, `Auditoria de CRM de 10 dias`, `Diagnóstico Express`, `+32% Conversão` e `Atuação Regional & SEO`).
+- **Hero & Card Lateral (`index.php`):** Nova headline/subtítulo voltados para PMEs, atualização do card para **`Kairós OS v.3.0`** com 3 blocos contextualizados (`Sistemas sob Medida`, `Sites & SEO Local`, `Bitrix24 Essencial · 15M+ empresas base global Bitrix24`) e selo `40+ anos de experiência em TI`.
+- **Soluções v3.0 (`index.php`):** Substituição dos 3 cards pelos novos pilares (`Microssistemas Web sob Medida (PHP/MySQL)` sem módulo fiscal acoplado, `Sites Profissionais & SEO Local`, `Bitrix24 Essencial (Parceiro Bronze)`).
+- **Padronização de CTAs (`index.php` / `includes/footer.php`):** Uso exclusivo de **`Agendar Diagnóstico Técnico`**, **`Testar Bitrix24 Grátis`** e **`Crie sua conta grátis`** (header/rodapé), mantendo intactos os links oficiais de parceiro Bitrix24.
+- **Insights & Engine (`engine.php` / `index.php`):** Adicionado array `$meses_pt` (sem depender de `setlocale`) para exibir meses abreviados em português (ex.: `05 Fev`) e normalização de acentuação em `Análise de Mercado`. `$titulo_pagina` atualizado mantendo concatenação dinâmica com `$cidade_exibicao`.
+- **Header & SEO (`includes/header.php`):** Menu enxugado para **5 links + 1 CTA** (`Início`, `Soluções`, `Sobre`, `Insights`, `FAQ` + `Crie sua conta grátis`), mantendo `text-nowrap` e `flex-shrink-0`. Atualização de `meta description`, `meta keywords`, `og:title`, `og:description` e `JSON-LD` com os 3 pilares v3.0 e região atendida. Validação `msvalidate.01` preservada.
+- **FAQ (`index.php`):** Atualizado com 5 perguntas e respostas objetivas sobre uso sem módulo fiscal, diferença entre Microssistema e Bitrix24 Essencial, equipes pequenas, pagamento em Reais (BRL) e Diagnóstico Técnico.
+- **Rodapé (`includes/footer.php`):** Título visível alterado de `Atuação Regional & SEO` para `Cidades Atendidas`, preservando links dinâmicos de cidades, países, CNPJ/Talk Consulting, `#cookie-banner` e `script.js`.
+
 ## [v2.9] - 28-12-2026
 ### Pivotamento B2B da Hero Section, SEO & Responsividade
 - **Hero Section (`index.php`):** Refatoração do posicionamento para autoridade B2B (Arquitetura de CRM, Integrações API/ERP e Automação Comercial), com `<h1>` em 3 linhas e proteção `text-nowrap` em "Vendas B2B".

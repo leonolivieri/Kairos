@@ -7,7 +7,13 @@
     <article class="py-5 bg-light">
         <div class="container" style="max-width: 800px;">
             <header class="mb-5 text-center">
-                <span class="badge bg-primary mb-2"><?php echo $conteudo_view['categoria']; ?></span>
+                <?php
+                    $categoria_artigo = $conteudo_view['categoria'];
+                    if (strcasecmp(trim($categoria_artigo), 'Analise de Mercado') === 0) {
+                        $categoria_artigo = 'Análise de Mercado';
+                    }
+                ?>
+                <span class="badge bg-primary mb-2"><?php echo $categoria_artigo; ?></span>
                 <h1 class="fw-bold display-5 mb-3"><?php echo $titulo_pagina; ?></h1>
                 <h2 class="h5 text-muted fw-normal mb-4"><?php echo $conteudo_view['titulo_tecnico']; ?></h2>
                 <div class="d-flex justify-content-center align-items-center text-muted small">
@@ -48,24 +54,24 @@
                                 <i class="bi bi-crosshair"></i> Atendendo empresas de <strong><?php echo $cidade_exibicao; ?></strong>
                             </div>
 
-                            <h1 class="display-4 fw-bold text-white mb-4" style="font-size: clamp(2rem, 2.8vw, 2.75rem); line-height: 1.15;">
-                                Arquitetura de CRM e<br>
-                                Automação de <span class="text-nowrap">Vendas B2B</span><br>
-                                <span class="text-kairos-gold">sem Gargalo de Dados.</span>
+                            <h1 class="display-4 fw-bold text-white mb-4" style="font-size: clamp(1.85rem, 2.4vw, 2.45rem); line-height: 1.15;">
+                                Sistemas Simples, Sites Rápidos e Bitrix24 Essencial <span class="text-kairos-gold">para sua empresa vender mais.</span>
                             </h1>
 
                             <p class="lead text-white-50 mb-5" style="max-width: 500px;">
-                                Engenharia e consultoria especializada em <strong>Bitrix24</strong>. Estruturamos <strong>arquitetura de dados no CRM</strong>, <strong>integrações via API/ERP</strong> e <strong>automação comercial B2B</strong> para operações de alta complexidade escalarem sem silos ou retrabalho manual.
+                                Mais de <strong>40 anos de experiência em TI</strong> entregando controle de vendas, orçamentos e OS sem complicação, presença forte no Google e implantação enxuta de CRM.
                             </p>
                             <div class="d-flex flex-column flex-sm-row flex-wrap flex-lg-nowrap gap-2 gap-xl-3">
                                 <a href="https://kairosventures.bitrix24.com.br/~sN0I6" target="_blank" 
-                                class="btn btn-lg fs-6 px-3 py-2 fw-bold shadow-lg d-flex align-items-center justify-content-center btn-kairos-gold text-nowrap flex-shrink-0">
+                                class="btn btn-lg px-2 px-xl-3 py-2 fw-bold shadow-lg d-flex align-items-center justify-content-center btn-kairos-gold text-nowrap flex-shrink-0"
+                                style="font-size: 0.9rem;">
                                     <i class="bi bi-calendar-check me-2"></i> Agendar Diagnóstico Técnico
                                 </a>
                                 
                                 <a href="https://www.bitrix24.com.br/create.php?p=25860059" target="_blank" rel="noindex nofollow"
-                                class="btn btn-outline-light btn-lg fs-6 px-3 py-2 d-flex align-items-center justify-content-center text-nowrap flex-shrink-0">
-                                    <i class="bi bi-play-circle me-2"></i> Testar Grátis
+                                class="btn btn-outline-light btn-lg px-2 px-xl-3 py-2 d-flex align-items-center justify-content-center text-nowrap flex-shrink-0"
+                                style="font-size: 0.9rem;">
+                                    <i class="bi bi-play-circle me-2"></i> Testar Bitrix24 Grátis
                                 </a>
                             </div>
                             
@@ -86,30 +92,30 @@
                                         <div class="rounded-circle bg-warning" style="width:10px; height:10px;"></div>
                                         <div class="rounded-circle bg-success" style="width:10px; height:10px;"></div>
                                     </div>
-                                    <span class="small text-white-50">Kairós OS v.2.0</span>
+                                    <span class="small text-white-50">Kairós OS v.3.0</span>
                                 </div>
 
                                 <div class="d-flex align-items-center mb-3 p-2 rounded" style="background: rgba(0,0,0,0.3);">
-                                    <div class="bg-primary rounded p-2 me-3"><i class="bi bi-people-fill text-white"></i></div>
+                                    <div class="bg-primary rounded p-2 me-3"><i class="bi bi-kanban-fill text-white"></i></div>
                                     <div>
-                                        <h6 class="text-white mb-0">Arquitetura de CRM</h6>
-                                        <small class="text-success"><i class="bi bi-arrow-up"></i> +32% Conversão</small>
+                                        <h6 class="text-white mb-0">Sistemas sob Medida</h6>
+                                        <small class="text-white-50">Vendas, Orçamentos e OS em PHP/MySQL</small>
                                     </div>
                                 </div>
 
                                 <div class="d-flex align-items-center mb-3 p-2 rounded" style="background: rgba(0,0,0,0.3);">
-                                    <div class="bg-warning rounded p-2 me-3"><i class="bi bi-kanban-fill text-dark"></i></div>
+                                    <div class="bg-warning rounded p-2 me-3"><i class="bi bi-globe text-dark"></i></div>
                                     <div>
-                                        <h6 class="text-white mb-0">Integrações & Dados</h6>
-                                        <small class="text-white-50">Sincronizado via Kairós Infra</small>
+                                        <h6 class="text-white mb-0">Sites & SEO Local</h6>
+                                        <small class="text-white-50">Rápidos e preparados para o Google</small>
                                     </div>
                                 </div>
 
                                 <div class="d-flex align-items-center p-2 rounded" style="background: rgba(0,0,0,0.3);">
-                                    <div class="bg-success rounded p-2 me-3"><i class="bi bi-whatsapp text-white"></i></div>
+                                    <div class="bg-success rounded p-2 me-3"><i class="bi bi-people-fill text-white"></i></div>
                                     <div>
-                                        <h6 class="text-white mb-0">Automação WhatsApp B2B</h6>
-                                        <small class="text-white-50">Bot Ativo 24/7</small>
+                                        <h6 class="text-white mb-0">Bitrix24 Essencial</h6>
+                                        <small class="text-white-50">Parceiro Bronze · 15M+ empresas (base global Bitrix24)</small>
                                     </div>
                                 </div>
 
@@ -117,7 +123,7 @@
                             
                             <div class="position-absolute bottom-0 end-0 mb-n4 me-5 d-none d-md-block">
                                 <div class="bg-white text-dark px-3 py-2 rounded shadow fw-bold">
-                                    <i class="bi bi-star-fill text-warning"></i> 12 Milhões de Empresas
+                                    <i class="bi bi-award-fill text-warning"></i> 40+ anos de experiência em TI
                                 </div>
                             </div>
 
@@ -160,7 +166,11 @@
                                         <?php echo date('d', strtotime($destaque['data_publicacao'])); ?>
                                     </span>
                                     <span class="small text-uppercase fw-bold text-muted">
-                                        <?php echo date('M', strtotime($destaque['data_publicacao'])); ?>
+                                        <?php
+                                            $ts_insight = strtotime($destaque['data_publicacao']);
+                                            $num_mes = date('m', $ts_insight);
+                                            echo isset($meses_pt[$num_mes]) ? $meses_pt[$num_mes] : date('M', $ts_insight);
+                                        ?>
                                     </span>
                                 </div>
                             </div>
@@ -172,7 +182,13 @@
                                 <div class="d-flex align-items-center mb-4">
                                     <span style="width: 40px; height: 2px; background-color: #B79538;"></span>
                                     <span class="ms-3 text-uppercase fw-bold small text-warning" style="letter-spacing: 2px;">
-                                        <?php echo $destaque['categoria']; ?>
+                                        <?php
+                                            $categoria_insight = $destaque['categoria'];
+                                            if (strcasecmp(trim($categoria_insight), 'Analise de Mercado') === 0) {
+                                                $categoria_insight = 'Análise de Mercado';
+                                            }
+                                            echo $categoria_insight;
+                                        ?>
                                     </span>
                                 </div>
 
@@ -236,7 +252,7 @@
                             </div>
                             <div class="flex-grow-1"> <h5 class="fw-bold mb-2" style="color: #001C3E;">Ecossistema Conectado</h5>
                                 <p class="mb-0 text-muted small">
-                                    Seu ERP cuida do fiscal; nós cuidamos do crescimento. Integramos sua gestão comercial e operacional para que a venda no CRM dispare processos sem duplicidade.
+                                    Seu ERP cuida do fiscal; nós cuidamos do crescimento. Criamos controles simples de vendas, orçamentos e OS que funcionam lado a lado com o seu emissor fiscal, sem duplicidade.
                                 </p>
                             </div>
                         </div>
@@ -249,9 +265,9 @@
                                 </div>
                             </div>
                             <div class="flex-grow-1">
-                                <h5 class="fw-bold mb-2" style="color: #001C3E;">Retenção de Capital Intelectual</h5>
+                                <h5 class="fw-bold mb-2" style="color: #001C3E;">Retenção do Histórico Comercial</h5>
                                 <p class="mb-0 text-muted small">
-                                    Transformamos o relacionamento comercial, muitas vezes restrito ao WhatsApp pessoal, em um ativo da empresa. Histórico e negociações ficam seguros institucionalmente.
+                                    Transformamos negociações soltas em planilhas, cadernos ou celulares individuais em um histórico organizado da empresa. Orçamentos e clientes ficam seguros e acessíveis.
                                 </p>
                             </div>
                         </div>
@@ -264,9 +280,9 @@
                                 </div>
                             </div>
                             <div class="flex-grow-1">
-                                <h5 class="fw-bold mb-2" style="color: #001C3E;">Otimização da Liderança</h5>
+                                <h5 class="fw-bold mb-2" style="color: #001C3E;">Mais Tempo para a Gestão</h5>
                                 <p class="mb-0 text-muted small">
-                                    Criamos processos claros para dar autonomia à sua equipe. O objetivo é liberar a diretoria do microgerenciamento operacional para focar puramente na estratégia.
+                                    Entregamos fluxos claros e diretos ao ponto para dar autonomia à sua equipe e liberar o dono da empresa do improviso operacional diário.
                                 </p>
                             </div>
                         </div>
@@ -289,7 +305,7 @@
                             <span style="border-bottom: 3px solid #B79538;">Inteligência de Vendas.</span>
                         </h2>
                         <p class="lead" style="color: #e0e0e0; font-weight: 300;">
-                            A união entre a estabilidade da infraestrutura e a potência da automação comercial.
+                            Mais de 40 anos de experiência em TI e desenvolvimento de software — do DOS/Delphi à web moderna em PHP/MySQL.
                         </p>
                     </div>
                 </div>
@@ -303,9 +319,9 @@
                                 <i class="bi bi-shield-lock-fill fs-3 me-3" style="color: #B79538;"></i>
                                 <h4 class="fw-bold mb-0">Talk Consulting</h4>
                             </div>
-                            <p class="small text-white-50 mb-3">Estabilidade e Proteção</p>
+                            <p class="small text-white-50 mb-3">Estabilidade e Segurança</p>
                             <p class="fw-light">
-                                Garantimos que a base da sua empresa seja inabalável. Especialistas em segurança de dados e ambientes de missão crítica, cuidamos para que sua operação nunca pare e suas informações estejam blindadas.
+                                Herança sólida em segurança de dados e estabilidade de sistemas. CNPJ e faturamento operados pela Talk Consulting, garantindo confiança e continuidade para sua empresa.
                             </p>
                         </div>
                     </div>
@@ -321,9 +337,9 @@
                                 <i class="bi bi-graph-up-arrow fs-3 me-3" style="color: #B79538;"></i>
                                 <h4 class="fw-bold mb-0 text-white">Kairós Ventures</h4>
                             </div>
-                            <p class="small mb-3" style="color: #B79538;">Eficiência e Lucratividade</p>
+                            <p class="small mb-3" style="color: #B79538;">Simplicidade e Resultado</p>
                             <p class="fw-light">
-                                Transformamos sua tecnologia em motor de lucro. Implementamos o Bitrix24 como um sistema de governança, automatizando processos de vendas e gestão para que você recupere o controle estratégico do seu negócio.
+                                Transformamos experiência prática em programação em soluções enxutas para PMEs: microssistemas em PHP/MySQL, sites rápidos para o Google e Bitrix24 Essencial, direto ao ponto.
                             </p>
                         </div>
                     </div>
@@ -354,12 +370,12 @@
                 <div class="row align-items-center">
                     <div class="col-md-6">
                         <h2 class="fw-bold mb-3">Nossa Abordagem</h2>
-                        <p class="text-muted">A Kairós Ventures não é uma agência de marketing, nem apenas uma consultoria de TI. Somos arquitetos de negócios.</p>
-                        <p>Nascemos da solidez da <strong>Talk Consulting</strong> para entregar a camada de inteligência e processos que faltava no mercado.</p>
+                        <p class="text-muted">A Kairós Ventures entrega tecnologia simples, estável e acessível — sem projetos longos ou inchados que demoram meses para dar retorno.</p>
+                        <p>Nascemos da solidez da <strong>Talk Consulting</strong> e de mais de <strong>40 anos de experiência prática em programação</strong> (do DOS/Delphi à web moderna em PHP/MySQL).</p>
                         <ul class="list-unstyled">
-                            <li><i class="bi bi-check-circle-fill text-primary"></i> Especialistas em Bitrix24</li>
-                            <li><i class="bi bi-check-circle-fill text-primary"></i> Foco em Automação de Processos</li>
-                            <li><i class="bi bi-check-circle-fill text-primary"></i> Metodologia Própria (Códice Kairós)</li>
+                            <li><i class="bi bi-check-circle-fill text-primary"></i> Microssistemas Web sob Medida (PHP/MySQL)</li>
+                            <li><i class="bi bi-check-circle-fill text-primary"></i> Sites Profissionais com SEO Local</li>
+                            <li><i class="bi bi-check-circle-fill text-primary"></i> Bitrix24 Essencial (Parceiro Bronze)</li>
                         </ul>
                     </div>
                     <div class="col-md-6 text-center">
@@ -385,24 +401,24 @@
                             </div>
                             
                             <h2 class="display-5 fw-bold mb-4">
-                                Além das licenças.<br>
-                                <span class="text-kairos-gold">Vendemos Também Arquitetura.</span>
+                                Direto ao ponto.<br>
+                                <span class="text-kairos-gold">Sistemas Feitos para Uso Real.</span>
                             </h2>
                             
                             <p class="lead text-white-50 mb-4">
-                                Muitos implantam software. Poucos desenham o futuro. Nossa abordagem une a precisão da engenharia com a visão de negócios.
+                                Sem promessas exageradas nem implantações pesadas. Experiência real em desenvolvimento aplicada ao que resolve o dia a dia de pequenas e médias empresas.
                             </p>
                             
                             <div class="d-flex align-items-center text-white-50 mb-4">
                                 <i class="bi bi-quote fs-1 me-3 text-kairos-gold opacity-50"></i>
                                 <p class="mb-0 fst-italic small">
-                                    "Um CRM de vendas mal configurado é apenas uma agenda cara. Nós entregamos um motor de vendas."
+                                    "A tecnologia certa para uma PME não é a mais complexa — é a que a equipe realmente usa todos os dias."
                                 </p>
                             </div>
 
                             <a href="https://kairosventures.bitrix24.com.br/~sN0I6" target="_blank"
                             class="btn btn-outline-light rounded-pill px-4 mt-2 btn-kairos-outline">
-                                Agendar Consultoria Técnica
+                                Agendar Diagnóstico Técnico
                             </a>
                         </div>
 
@@ -411,12 +427,12 @@
                             <div class="diff-card p-4 rounded-3 mb-3 d-flex align-items-center">
                                 <div class="icon-wrapper rounded-3 d-flex align-items-center justify-content-center me-4" 
                                     style="width: 60px; height: 60px; background: rgba(255,255,255,0.05); color: #B79538; transition: all 0.3s;">
-                                    <i class="bi bi-shield-lock-fill fs-3"></i>
+                                    <i class="bi bi-code-square fs-3"></i>
                                 </div>
                                 <div>
-                                    <h5 class="fw-bold mb-1">DNA de Infraestrutura</h5>
+                                    <h5 class="fw-bold mb-1">40+ Anos de Experiência em TI</h5>
                                     <p class="small text-white-50 mb-0">
-                                        Herança da <strong>Talk Consulting</strong>. Sabemos que um sistema bonito sem segurança e estabilidade não sustenta o crescimento.
+                                        Trajetória real de programação, do DOS e Delphi até sistemas web modernos em PHP/MySQL, sempre escolhendo o caminho mais simples e seguro.
                                     </p>
                                 </div>
                             </div>
@@ -424,12 +440,12 @@
                             <div class="diff-card p-4 rounded-3 mb-3 d-flex align-items-center">
                                 <div class="icon-wrapper rounded-3 d-flex align-items-center justify-content-center me-4" 
                                     style="width: 60px; height: 60px; background: rgba(255,255,255,0.05); color: #B79538; transition: all 0.3s;">
-                                    <i class="bi bi-code-square fs-3"></i>
+                                    <i class="bi bi-shield-lock-fill fs-3"></i>
                                 </div>
                                 <div>
-                                    <h5 class="fw-bold mb-1">Metodologia "Códice Kairós"</h5>
+                                    <h5 class="fw-bold mb-1">Solidez Talk Consulting</h5>
                                     <p class="small text-white-50 mb-0">
-                                        Não usamos templates prontos. Mapeamos seu processo e desenhamos o fluxo ideal para o seu nicho específico.
+                                        Herança da <strong>Talk Consulting</strong> em segurança de dados, CNPJ e faturamento estruturado — estabilidade de ponta para o seu negócio.
                                     </p>
                                 </div>
                             </div>
@@ -440,9 +456,9 @@
                                     <i class="bi bi-person-badge-fill fs-3"></i>
                                 </div>
                                 <div>
-                                    <h5 class="fw-bold mb-1">Atendimento Senior-Level</h5>
+                                    <h5 class="fw-bold mb-1">Atendimento Direto com o Especialista</h5>
                                     <p class="small text-white-50 mb-0">
-                                        Aqui você não fala com robôs ou estagiários. O atendimento é consultivo, feito por especialistas de carreira.
+                                        Você fala diretamente com quem entende e constrói sua solução — sem estagiários, sem robôs e com foco em retorno rápido.
                                     </p>
                                 </div>
                             </div>
@@ -456,8 +472,8 @@
             <div class="container">
                 
                 <div class="text-center mb-5">
-                    <h2 class="fw-bold mb-2">Soluções para sua Operação</h2>
-                    <p class="text-muted">Implementação e consultoria especializada para quem busca resultados reais.</p>
+                    <h2 class="fw-bold mb-2">Soluções para sua Empresa</h2>
+                    <p class="text-muted">Projetos simples, acessíveis e de entrega rápida para pequenas e médias empresas.</p>
                 </div>
                 
                 <div class="row g-4">
@@ -465,15 +481,15 @@
                     <div class="col-md-4">
                         <div class="card card-servico h-100 p-3 shadow-sm border-0">
                             <div class="card-body text-center d-flex flex-column">
-                                <i class="bi bi-search display-4 text-primary mb-3"></i>
-                                <h4 class="card-title fw-bold">Auditoria de CRM de vendas e Processos</h4>
+                                <i class="bi bi-window-stack display-4 text-primary mb-3"></i>
+                                <h4 class="card-title fw-bold">Microssistemas Web sob Medida (PHP/MySQL)</h4>
                                 <p class="card-text flex-grow-1 text-muted">
-                                    Um <strong>Diagnóstico de 10 dias</strong> para encontrar gargalos no seu fluxo de vendas. Entregamos o plano de ação para sua empresa parar de perder leads.
+                                    Controle interno simples de vendas, pedidos, orçamentos, ordens de serviço (OS) e caixa gerencial para tirar sua empresa da planilha e do caderninho. Sem módulo fiscal acoplado: leve, direto ao ponto e sob medida para o seu fluxo.
                                 </p>
                                 
-                                <a href="https://wa.me/5511912885989?text=Olá,%20vi%20o%20site%20e%20quero%20saber%20mais%20sobre%20a%20Auditoria%20de%20CRM" 
+                                <a href="https://wa.me/5511912885989?text=Olá,%20quero%20agendar%20um%20Diagnóstico%20Técnico%20para%20Microssistema%20sob%20Medida" 
                                 class="btn btn-outline-primary mt-3 rounded-pill fw-bold">
-                                Solicitar Diagnóstico
+                                Agendar Diagnóstico Técnico
                                 </a>
                             </div>
                         </div>
@@ -482,17 +498,17 @@
                     <div class="col-md-4">
                         <div class="card card-servico h-100 p-3 border border-2 border-primary shadow">
                             <div class="card-body text-center d-flex flex-column">
-                                <div class="badge bg-primary mb-3 mx-auto px-3 py-2 rounded-pill">Aceleração Digital</div>
+                                <div class="badge bg-primary mb-3 mx-auto px-3 py-2 rounded-pill">Presença no Google</div>
                                 
-                                <i class="bi bi-lightning-charge display-4 text-primary mb-3"></i>
-                                <h4 class="card-title fw-bold">Implementação Bitrix24 (CRM de vendas e Projetos)</h4>
+                                <i class="bi bi-globe display-4 text-primary mb-3"></i>
+                                <h4 class="card-title fw-bold">Sites Profissionais & SEO Local</h4>
                                 <p class="card-text flex-grow-1 text-muted">
-                                    Configuração profissional do seu <strong>CRM de vendas, Gestão de Tarefas e WhatsApp</strong>. Colocamos sua empresa para rodar de forma automática e organizada.
+                                    Sites rápidos, claros e otimizados para aparecer no Google e no Bing na sua região, transformando buscas locais em conversas reais no WhatsApp e pedidos de orçamento.
                                 </p>
                                 
-                                <a href="https://kairosventures.bitrix24.com.br/~sN0I6" target="_blank"
+                                <a href="https://wa.me/5511912885989?text=Olá,%20quero%20agendar%20um%20Diagnóstico%20Técnico%20para%20Site%20Profissional%20e%20SEO%20Local" 
                                 class="btn btn-primary mt-3 rounded-pill fw-bold py-2">
-                                Agendar Apresentação
+                                Agendar Diagnóstico Técnico
                                 </a>
                             </div>
                         </div>
@@ -501,15 +517,15 @@
                     <div class="col-md-4">
                         <div class="card card-servico h-100 p-3 shadow-sm border-0">
                             <div class="card-body text-center d-flex flex-column">
-                                <i class="bi bi-shield-check display-4 text-primary mb-3"></i>
-                                <h4 class="card-title fw-bold">Governança Digital (CPO as a Service)</h4>
+                                <i class="bi bi-people-fill display-4 text-primary mb-3"></i>
+                                <h4 class="card-title fw-bold">Bitrix24 Essencial (Parceiro Bronze)</h4>
                                 <p class="card-text flex-grow-1 text-muted">
-                                    Sua <strong>Diretoria de Processos</strong> terceirizada. Garantimos que o Bitrix24 continue evoluindo junto com seu lucro, com suporte sênior mensal.
+                                    Implantação enxuta do CRM de vendas e gestão de tarefas para equipes que precisam se organizar sem projetos complexos. Planos em Reais (BRL) com nota fiscal brasileira.
                                 </p>
                                 
-                                <a href="https://wa.me/5511912885989?text=Olá,%20tenho%20interesse%20na%20Governança%20Digital%20(CPO)" 
+                                <a href="https://www.bitrix24.com.br/create.php?p=25860059" target="_blank" rel="noindex nofollow"
                                 class="btn btn-outline-primary mt-3 rounded-pill fw-bold">
-                                Consultar Especialista
+                                Testar Bitrix24 Grátis
                                 </a>
                             </div>
                         </div>
@@ -535,12 +551,12 @@
 
                             <h2 class="display-5 fw-bold mb-4 text-white">
                                 Chega de perder tempo com<br>
-                                <span style="color: #B79538; border-bottom: 2px solid #B79538;">processos manuais.</span>
+                                <span style="color: #B79538; border-bottom: 2px solid #B79538;">planilhas e improviso.</span>
                             </h2>
                             
                             <p class="lead mb-5 text-white-50" style="font-weight: 300;">
-                                A tecnologia para organizar sua empresa já existe e está ao seu alcance.<br>
-                                O que falta é a estratégia certa para conectá-la.
+                                Sua empresa não precisa de um projeto gigante para se organizar.<br>
+                                Escolha a solução mais simples para começar hoje.
                             </p>
                             
                             <div class="d-grid gap-3 d-sm-flex justify-content-sm-center align-items-center">
@@ -550,13 +566,13 @@
                                 style="background-color: #B79538; color: #ffffff; border: none; letter-spacing: 0.5px;"
                                 onmouseover="this.style.backgroundColor='#d4ac40'; this.style.transform='translateY(-2px)';"
                                 onmouseout="this.style.backgroundColor='#B79538'; this.style.transform='translateY(0)';">
-                                    <i class="bi bi-calendar-check-fill me-2"></i> Agendar Diagnóstico Gratuito
+                                    <i class="bi bi-calendar-check-fill me-2"></i> Agendar Diagnóstico Técnico
                                 </a>
                                 
-                                <a href="https://wa.me/5511912885989" 
+                                <a href="https://www.bitrix24.com.br/create.php?p=25860059" target="_blank" rel="noindex nofollow"
                                 class="btn btn-outline-light btn-lg px-4 py-3 rounded-pill"
                                 style="border-color: rgba(255,255,255,0.3);">
-                                    <i class="bi bi-whatsapp me-2"></i> Falar no WhatsApp
+                                    <i class="bi bi-play-circle me-2"></i> Testar Bitrix24 Grátis
                                 </a>
                             </div>
                             
@@ -582,12 +598,12 @@
                             <div class="accordion-item">
                                 <h2 class="accordion-header">
                                     <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                                        <strong>O Bitrix24 serve para minha empresa?</strong>
+                                        <strong>Posso usar um sistema de vendas e OS sem emissão de nota fiscal?</strong>
                                     </button>
                                 </h2>
                                 <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#accordionFAQ">
                                     <div class="accordion-body">
-                                        Sim. O Bitrix24 é modular. Atendemos desde pequenas equipes de 3 pessoas até grandes corporações. Adaptamos a ferramenta ao seu tamanho.
+                                        Sim. O controle interno de vendas, orçamentos, pedidos, OS e caixa gerencial é 100% válido para gestão da empresa. A emissão fiscal (NF-e/NFC-e/boletos) permanece no seu emissor gratuito ou com seu contador — mantendo o sistema leve e acessível. Caso no futuro sua empresa queira integrar emissão fiscal via API (como Focus NFe ou PlugNotas), isso pode ser acoplado sob demanda.
                                     </div>
                                 </div>
                             </div>
@@ -595,12 +611,12 @@
                             <div class="accordion-item">
                                 <h2 class="accordion-header">
                                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                                        <strong>Preciso pagar licença em dólar?</strong>
+                                        <strong>Qual a diferença entre um Microssistema sob Medida e o Bitrix24 Essencial?</strong>
                                     </button>
                                 </h2>
                                 <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
                                     <div class="accordion-body">
-                                        Não. A Kairós Ventures facilita tudo para você com planos em Reais (BRL) e nota fiscal brasileira, garantindo previsibilidade no seu fluxo de caixa.
+                                        O microssistema é feito para um controle interno específico (como OS, orçamentos, pedidos e caixa simples) no jeito exato que sua empresa trabalha. Já o Bitrix24 Essencial é a plataforma completa de CRM, funil de vendas e tarefas, implantada por nós de forma enxuta.
                                     </div>
                                 </div>
                             </div>
@@ -608,12 +624,38 @@
                             <div class="accordion-item">
                                 <h2 class="accordion-header">
                                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-                                        <strong>Como funciona o Diagnóstico Express?</strong>
+                                        <strong>O Bitrix24 Essencial serve para equipes pequenas?</strong>
                                     </button>
                                 </h2>
                                 <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
                                     <div class="accordion-body">
-                                        É uma consultoria rápida de 10 dias. Mapeamos seus processos atuais, identificamos gargalos e entregamos um plano de ação prático para implementação, sem compromisso de longo prazo.
+                                        Sim. Ele é modular e atende desde pequenas equipes de 3 pessoas até operações maiores, mantendo a configuração enxuta no que realmente gera resultado no dia a dia.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                        <strong>Preciso pagar a licença do Bitrix24 em dólar?</strong>
+                                    </button>
+                                </h2>
+                                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                                    <div class="accordion-body">
+                                        Não. Como Parceiro Oficial Bronze, a Kairós Ventures facilita planos em Reais (BRL) com nota fiscal brasileira, garantindo previsibilidade no caixa.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                        <strong>Como funciona o Diagnóstico Técnico?</strong>
+                                    </button>
+                                </h2>
+                                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                                    <div class="accordion-body">
+                                        É uma conversa objetiva para entender seu processo atual (planilhas, cadernos, site ou CRM) e indicar a solução mais simples e rápida — seja um microssistema sob medida, um novo site com SEO local ou o Bitrix24 Essencial.
                                     </div>
                                 </div>
                             </div>

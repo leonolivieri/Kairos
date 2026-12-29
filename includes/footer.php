@@ -11,7 +11,7 @@
                         <a href="https://wa.me/5511912885989" 
                         class="btn btn-success btn-lg mb-4 px-5 shadow-lg fw-bold"
                         style="border-radius: 50px;">
-                            <i class="bi bi-whatsapp me-2"></i> Iniciar Conversa
+                            <i class="bi bi-whatsapp me-2"></i> Agendar Diagnóstico Técnico
                         </a>
 
 <div class="row mt-4 border-top border-secondary pt-4 opacity-75 w-100 mx-auto">
@@ -52,7 +52,7 @@
 
                             <div class="col-md-6 mb-4 text-center text-md-start">
                                 <h6 class="text-white-50 text-uppercase fw-bold mb-3" style="font-size: 0.75rem; letter-spacing: 1px;">
-                                    <i class="bi bi-geo-alt-fill me-1 text-warning"></i> Atuação Regional & SEO
+                                    <i class="bi bi-geo-alt-fill me-1 text-warning"></i> Cidades Atendidas
                                 </h6>
                                 <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-start">
                                     <?php 
