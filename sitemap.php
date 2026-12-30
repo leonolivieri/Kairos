@@ -51,6 +51,13 @@ echo '<?xml version="1.0" encoding="UTF-8"?>';
         <priority>1.0</priority>
     </url>
 
+    <url>
+        <loc><?php echo $base_url; ?>/gestao.php</loc>
+        <lastmod><?php echo date("Y-m-d"); ?></lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+
     <?php foreach($cidades_estrategicas as $slug => $nome): ?>
         <?php if($slug == 'padrao') continue; ?>
     <url>

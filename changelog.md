@@ -3,6 +3,14 @@
 Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [v3.2] - 30-12-2026
+### Landing Page de Captação `gestao.php`, Tabela Universal `kairos_leads` & `LeadRepository` (OOP)
+- **Banco de Dados (`database/create_table_kairos_leads.sql`):** Criada a tabela multi-tenant `kairos_leads` (executada somente no MySQL local `kairos`) com `workspace_id INT NOT NULL DEFAULT 3` (signed 32-bit, compatível com `workspaces.id`), `funil`, `status_funil` (`VARCHAR(50)`, sem `ENUM`), `detalhes_json` (`JSON`) e índice composto `idx_ws_funil_status`.
+- **Repositório OOP (`classes/LeadRepository.php`):** Criada classe `LeadRepository` com injeção de `PDO`, prepared statements estritos, sanitização de `$funil`, whitelist de `status_funil`, codificação `detalhes_json` (`JSON_UNESCAPED_UNICODE`) e métodos `salvarLead()` e `listarPorFunil()`.
+- **SEO & Engine (`engine.php` / `includes/header.php`):** `engine.php` passa a respeitar `$titulo_pagina`, `$descricao_pagina` e `$canonical_url` quando já definidos pela página (preservando 100% Home e artigos). `includes/header.php` evita duplicação de `| Kairós Ventures` no `<title>`.
+- **Nova Landing Page (`gestao.php`):** Página **Acesso Antecipado · Condição de Lançamento** com prévia dos 4 módulos (`Orçamentos e Pedidos`, `Ordens de Serviço (OS)`, `Clientes e Histórico`, `Caixa Gerencial Simples` + nota discreta sobre `Kairós Connect`), aviso de conformidade fiscal, 3 passos e formulário `POST` com honeypot anti-spam, validação server-side e gravação em `kairos_leads` (`funil = 'gestao_acesso_antecipado'`, `workspace_id = 3`).
+- **Sitemap (`sitemap.php`):** Adicionada `https://kairosventures.com.br/gestao.php` com `<priority>0.9</priority>`.
+
 ## [v3.1] - 29-12-2026
 ### SEO Técnico Dinâmico: Meta Description, Canonical, Open Graph & Sitemap XML
 - **Engine (`engine.php`):** Criação das variáveis dinâmicas `$descricao_pagina` (única por URL, até ~150 caracteres para evitar corte no WhatsApp, Google e Bing — com resumo/subtítulo/conteúdo truncado sem quebrar palavras em artigos) e `$canonical_url` (sem `www.`, em `https://`, suportando Home, `?cidade=` e `?artigo=`).

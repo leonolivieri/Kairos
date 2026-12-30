@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title><?php echo $titulo_pagina; ?> | Kairós Ventures</title>
+        <title><?php echo (stripos($titulo_pagina, 'Kairós Ventures') !== false) ? htmlspecialchars($titulo_pagina, ENT_QUOTES, 'UTF-8') : htmlspecialchars($titulo_pagina, ENT_QUOTES, 'UTF-8') . ' | Kairós Ventures'; ?></title>
         <meta name="description" content="<?php echo htmlspecialchars($descricao_pagina, ENT_QUOTES, 'UTF-8'); ?>">
         <link rel="canonical" href="<?php echo htmlspecialchars($canonical_url, ENT_QUOTES, 'UTF-8'); ?>">
 

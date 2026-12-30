@@ -491,6 +491,10 @@
                                 class="btn btn-outline-primary mt-3 rounded-pill fw-bold">
                                 Agendar Diagnóstico Técnico
                                 </a>
+
+                                <a href="gestao.php" class="small fw-semibold text-decoration-none mt-2" style="color: #001C3E;">
+                                    Conhecer o Sistema de Gestão &rarr;
+                                </a>
                             </div>
                         </div>
                     </div>

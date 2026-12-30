@@ -97,14 +97,28 @@ $meses_pt = [
 // =================================================================================
 $tipo_conteudo = 'cidade'; // Padrão
 $base_canonical = "https://kairosventures.com.br";
-$titulo_pagina = "Sistemas Web sob Medida, Sites e Bitrix24 Essencial em " . $cidade_exibicao;
+$titulo_pagina_definido = isset($titulo_pagina) && trim($titulo_pagina) !== '';
+$descricao_pagina_definida = isset($descricao_pagina) && trim($descricao_pagina) !== '';
+$canonical_url_definida = isset($canonical_url) && trim($canonical_url) !== '';
+
+if (!$titulo_pagina_definido) {
+    $titulo_pagina = "Sistemas Web sob Medida, Sites e Bitrix24 Essencial em " . $cidade_exibicao;
+}
 
 if ($slug_url !== 'padrao' && array_key_exists($slug_url, $cidades_estrategicas)) {
-    $descricao_pagina = "Sistemas web sob medida (PHP/MySQL), sites rápidos e Bitrix24 Essencial em " . $cidade_exibicao . ". 40+ anos de experiência em TI.";
-    $canonical_url = $base_canonical . "/?cidade=" . rawurlencode($slug_url);
+    if (!$descricao_pagina_definida) {
+        $descricao_pagina = "Sistemas web sob medida (PHP/MySQL), sites rápidos e Bitrix24 Essencial em " . $cidade_exibicao . ". 40+ anos de experiência em TI.";
+    }
+    if (!$canonical_url_definida) {
+        $canonical_url = $base_canonical . "/?cidade=" . rawurlencode($slug_url);
+    }
 } else {
-    $descricao_pagina = "Sistemas web sob medida (PHP/MySQL), sites rápidos com SEO local e Bitrix24 Essencial para PMEs. 40+ anos de experiência em TI.";
-    $canonical_url = $base_canonical . "/";
+    if (!$descricao_pagina_definida) {
+        $descricao_pagina = "Sistemas web sob medida (PHP/MySQL), sites rápidos com SEO local e Bitrix24 Essencial para PMEs. 40+ anos de experiência em TI.";
+    }
+    if (!$canonical_url_definida) {
+        $canonical_url = $base_canonical . "/";
+    }
 }
 
 $conteudo_view = [];
