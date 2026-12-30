@@ -404,3 +404,94 @@ body {
     font-weight: 700;
     text-transform: uppercase;
 }
+
+/* ==========================================================================
+   CARROSSEL HORIZONTAL DE INSIGHTS (Home - #insights)
+   Scroll-snap nativo sem bibliotecas externas e sem autoplay
+   ========================================================================== */
+.insights-section {
+    background-color: var(--kairos-blue);
+    border-top: 2px solid rgba(183, 149, 56, 0.45);
+    border-bottom: 1px solid rgba(183, 149, 56, 0.2);
+}
+
+.insights-eyebrow {
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 3px;
+}
+
+.insights-carousel-track {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0.5rem 0.25rem 1rem;
+}
+
+.insights-carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.insights-carousel-item {
+    flex: 0 0 88%;
+    scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+    .insights-carousel-item {
+        flex: 0 0 calc((100% - 1.5rem) / 2);
+    }
+}
+
+@media (min-width: 992px) {
+    .insights-carousel-item {
+        flex: 0 0 calc((100% - 3rem) / 3);
+    }
+}
+
+.insights-card {
+    border-radius: 16px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.insights-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.28) !important;
+}
+
+.insights-nav-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--kairos-gold);
+    background-color: transparent;
+    color: var(--kairos-gold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.insights-nav-btn:hover:not(:disabled) {
+    background-color: var(--kairos-gold);
+    color: var(--kairos-blue);
+}
+
+.insights-nav-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.insights-card-excerpt {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}

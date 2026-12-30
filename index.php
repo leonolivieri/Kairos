@@ -132,88 +132,94 @@
                 </div>
         </header>
 
-<?php 
-        if (!empty($lista_insights)): 
-            $destaque = $lista_insights[0]; // Focamos apenas no último
-        ?>
+<?php if (!empty($lista_insights)): ?>
             
-        <section class="py-5 bg-white border-bottom border-light" id="insights">
+        <section class="py-5 insights-section" id="insights">
             <div class="container py-4">
                 
-                <div class="row mb-5 justify-content-center text-center">
-                    <div class="col-lg-8">
-                        <span class="text-uppercase fw-bold text-muted small" style="letter-spacing: 3px;">
+                <div class="row mb-4 align-items-end justify-content-between">
+                    <div class="col-md-8 text-center text-md-start mb-3 mb-md-0">
+                        <span class="text-uppercase fw-bold small insights-eyebrow">
                             Kairós Intelligence
                         </span>
-                        <h2 class="display-6 fw-bold mt-2" style="color: #001C3E;">
+                        <h2 class="display-6 fw-bold mt-2 mb-0 text-white">
                             Perspectiva Estratégica
                         </h2>
                     </div>
+
+                    <div class="col-md-4 d-flex justify-content-center justify-content-md-end gap-2">
+                        <button type="button" class="insights-nav-btn" id="insightsPrev" aria-label="Artigo anterior">
+                            &lsaquo;
+                        </button>
+                        <button type="button" class="insights-nav-btn" id="insightsNext" aria-label="Próximo artigo">
+                            &rsaquo;
+                        </button>
+                    </div>
                 </div>
 
-                <div class="card border-0 shadow-lg overflow-hidden" style="border-radius: 20px;">
-                    <div class="row g-0">
-                        
-                        <div class="col-lg-6 position-relative" style="min-height: 400px;">
-                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" 
-                                 class="position-absolute w-100 h-100" 
-                                 alt="Imagem de Destaque" 
-                                 style="object-fit: cover; filter: brightness(0.9);">
-                            
-                            <div class="position-absolute top-0 start-0 m-4">
-                                <div class="bg-white px-3 py-2 rounded shadow-sm d-inline-block text-center">
-                                    <span class="d-block fw-bold display-6 text-dark" style="line-height: 1;">
-                                        <?php echo date('d', strtotime($destaque['data_publicacao'])); ?>
-                                    </span>
-                                    <span class="small text-uppercase fw-bold text-muted">
-                                        <?php
-                                            $ts_insight = strtotime($destaque['data_publicacao']);
-                                            $num_mes = date('m', $ts_insight);
-                                            echo isset($meses_pt[$num_mes]) ? $meses_pt[$num_mes] : date('M', $ts_insight);
-                                        ?>
-                                    </span>
+                <div class="insights-carousel-track" id="insightsTrack">
+                    <?php foreach ($lista_insights as $insight):
+                        $ts_insight = strtotime($insight['data_publicacao']);
+                        $dia_insight = date('d', $ts_insight);
+                        $num_mes = date('m', $ts_insight);
+                        $mes_insight = isset($meses_pt[$num_mes]) ? $meses_pt[$num_mes] : date('M', $ts_insight);
+
+                        $categoria_insight = $insight['categoria'];
+                        if (strcasecmp(trim($categoria_insight), 'Analise de Mercado') === 0) {
+                            $categoria_insight = 'Análise de Mercado';
+                        }
+                    ?>
+                        <article class="insights-carousel-item d-flex">
+                            <div class="card border-0 shadow-sm overflow-hidden w-100 d-flex flex-column insights-card bg-white">
+                                <div class="position-relative" style="height: 190px; background-color: #001C3E;">
+                                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=900&q=80"
+                                         class="w-100 h-100"
+                                         alt="<?php echo htmlspecialchars($insight['titulo_popular'], ENT_QUOTES, 'UTF-8'); ?>"
+                                         style="object-fit: cover; opacity: 0.72;">
+                                    <div class="position-absolute top-0 start-0 m-3">
+                                        <div class="bg-white px-3 py-1 rounded shadow-sm text-center" style="border-bottom: 3px solid #B79538;">
+                                            <span class="d-block fw-bold fs-5" style="line-height: 1.05; color: #001C3E;">
+                                                <?php echo $dia_insight; ?>
+                                            </span>
+                                            <span class="text-uppercase fw-bold text-muted" style="font-size: 0.7rem; letter-spacing: 0.5px;">
+                                                <?php echo $mes_insight; ?>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <span style="width: 28px; height: 2px; background-color: #B79538;"></span>
+                                        <span class="ms-2 text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 1.5px; color: #B79538;">
+                                            <?php echo htmlspecialchars($categoria_insight, ENT_QUOTES, 'UTF-8'); ?>
+                                        </span>
+                                    </div>
+
+                                    <h3 class="h5 fw-bold mb-3" style="line-height: 1.35;">
+                                        <a href="?artigo=<?php echo rawurlencode($insight['slug']); ?>"
+                                           class="text-decoration-none hover-gold"
+                                           style="color: #001C3E;"
+                                           aria-label="Ler artigo completo: <?php echo htmlspecialchars($insight['titulo_popular'], ENT_QUOTES, 'UTF-8'); ?>">
+                                            <?php echo htmlspecialchars($insight['titulo_popular'], ENT_QUOTES, 'UTF-8'); ?>
+                                        </a>
+                                    </h3>
+
+                                    <p class="text-secondary small mb-4 insights-card-excerpt" style="line-height: 1.6;">
+                                        <?php echo htmlspecialchars((string) $insight['titulo_tecnico'], ENT_QUOTES, 'UTF-8'); ?>
+                                    </p>
+
+                                    <div class="mt-auto">
+                                        <a href="?artigo=<?php echo rawurlencode($insight['slug']); ?>"
+                                           class="btn btn-sm rounded-pill px-4 py-2 fw-semibold text-white shadow-sm"
+                                           style="background-color: #001C3E; border: none;">
+                                            Ler Artigo Completo
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="col-lg-6 d-flex align-items-center bg-white">
-                            <div class="p-5">
-                                
-                                <div class="d-flex align-items-center mb-4">
-                                    <span style="width: 40px; height: 2px; background-color: #B79538;"></span>
-                                    <span class="ms-3 text-uppercase fw-bold small text-warning" style="letter-spacing: 2px;">
-                                        <?php
-                                            $categoria_insight = $destaque['categoria'];
-                                            if (strcasecmp(trim($categoria_insight), 'Analise de Mercado') === 0) {
-                                                $categoria_insight = 'Análise de Mercado';
-                                            }
-                                            echo $categoria_insight;
-                                        ?>
-                                    </span>
-                                </div>
-
-                                <h3 class="display-6 fw-bold mb-4">
-                                    <a href="?artigo=<?php echo $destaque['slug']; ?>" class="text-decoration-none text-dark hover-gold"
-                                    aria-label="Ler artigo completo: <?php echo $destaque['titulo_popular']; ?>">
-                                        <?php echo $destaque['titulo_popular']; ?>
-                                    </a>
-                                </h3>
-
-                                <p class="lead text-secondary mb-5" style="font-weight: 300; line-height: 1.6;">
-                                    <?php echo $destaque['titulo_tecnico']; ?>...
-                                </p>
-
-                                <div class="d-grid gap-2 d-md-block">
-                                    <a href="?artigo=<?php echo $destaque['slug']; ?>" class="btn btn-dark btn-lg rounded-pill px-5 shadow-sm"
-                                       style="background-color: #001C3E; border: none;">
-                                        Ler Artigo Completo
-                                    </a>
-                                </div>
-
-                            </div>
-                        </div>
-
-                    </div>
+                        </article>
+                    <?php endforeach; ?>
                 </div>
 
             </div>

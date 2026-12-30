@@ -176,18 +176,16 @@ if (isset($_GET['artigo']) && !empty($_GET['artigo'])) {
 }
 
 // =================================================================================
-// 4. FEED DE INSIGHTS (Para a Home) -- NOVIDADE v2.3
+// 4. FEED DE INSIGHTS (Para a Home) -- Carrossel dinâmico v3.2
 // =================================================================================
-// Busca os 3 últimos artigos ativos para exibir na vitrine da Home
+// Busca todos os artigos ativos ordenados do mais recente para o mais antigo
 $lista_insights = [];
 
 try {
-    // Pegamos titulo, slug, categoria e data dos 3 ultimos
-    $sql_feed = "SELECT titulo_popular, titulo_tecnico, slug, categoria, data_publicacao 
+    $sql_feed = "SELECT id, titulo_popular, titulo_tecnico, slug, categoria, data_publicacao 
                  FROM kairos_conhecimento 
                  WHERE status = 'Ativo' 
-                 ORDER BY data_publicacao DESC 
-                 LIMIT 3";
+                 ORDER BY data_publicacao DESC, id DESC";
     
     $stmt_feed = $pdo->query($sql_feed);
     $lista_insights = $stmt_feed->fetchAll(PDO::FETCH_ASSOC);

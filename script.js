@@ -94,3 +94,35 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     }
 });
+
+// 4. CARROSSEL HORIZONTAL DE INSIGHTS (Home - #insights)
+document.addEventListener("DOMContentLoaded", function() {
+    const track = document.getElementById('insightsTrack');
+    const btnPrev = document.getElementById('insightsPrev');
+    const btnNext = document.getElementById('insightsNext');
+    if (!track || !btnPrev || !btnNext) return;
+
+    function atualizarBotoes() {
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        const semOverflow = maxScroll <= 2;
+        btnPrev.disabled = semOverflow || track.scrollLeft <= 2;
+        btnNext.disabled = semOverflow || track.scrollLeft >= maxScroll - 2;
+    }
+
+    function passo() {
+        const item = track.querySelector('.insights-carousel-item');
+        return item ? item.getBoundingClientRect().width + 24 : 360;
+    }
+
+    btnPrev.addEventListener('click', function() {
+        track.scrollBy({ left: -passo(), behavior: 'smooth' });
+    });
+
+    btnNext.addEventListener('click', function() {
+        track.scrollBy({ left: passo(), behavior: 'smooth' });
+    });
+
+    track.addEventListener('scroll', atualizarBotoes, { passive: true });
+    window.addEventListener('resize', atualizarBotoes);
+    atualizarBotoes();
+});
