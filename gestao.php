@@ -23,15 +23,23 @@ $opcoes_necessidade = [
     'Visão completa',
 ];
 
+$opcoes_cenarios = [
+    'O emissor de nota resolve o fiscal, mas não me dá controle real da gestão.',
+    'As informações estão espalhadas entre WhatsApp, anotações e planilhas.',
+    'Meu sistema atual é pesado, caro ou cheio de tela que ninguém usa.',
+    'Estou abrindo agora e quero começar organizado desde o primeiro dia.',
+];
+
 $form_enviado = false;
 $erros_form = [];
 $campos = [
-    'nome'        => '',
-    'empresa'     => '',
-    'whatsapp'    => '',
-    'email'       => '',
-    'necessidade' => 'Visão completa',
-    'observacao'  => '',
+    'nome'                 => '',
+    'empresa'              => '',
+    'whatsapp'             => '',
+    'email'                => '',
+    'necessidade'          => 'Visão completa',
+    'cenario_identificado' => '',
+    'observacao'           => '',
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -41,12 +49,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($honeypot !== '') {
         $form_enviado = true;
     } else {
-        $campos['nome']        = trim((string) ($_POST['nome'] ?? ''));
-        $campos['empresa']     = trim((string) ($_POST['empresa'] ?? ''));
-        $campos['whatsapp']    = trim((string) ($_POST['whatsapp'] ?? ''));
-        $campos['email']       = trim((string) ($_POST['email'] ?? ''));
-        $campos['necessidade'] = trim((string) ($_POST['necessidade'] ?? 'Visão completa'));
-        $campos['observacao']  = trim((string) ($_POST['observacao'] ?? ''));
+        $campos['nome']                 = trim((string) ($_POST['nome'] ?? ''));
+        $campos['empresa']              = trim((string) ($_POST['empresa'] ?? ''));
+        $campos['whatsapp']             = trim((string) ($_POST['whatsapp'] ?? ''));
+        $campos['email']                = trim((string) ($_POST['email'] ?? ''));
+        $campos['necessidade']          = trim((string) ($_POST['necessidade'] ?? 'Visão completa'));
+        $campos['cenario_identificado'] = trim((string) ($_POST['cenario_identificado'] ?? ''));
+        $campos['observacao']           = trim((string) ($_POST['observacao'] ?? ''));
+
+        if ($campos['cenario_identificado'] !== '' && !in_array($campos['cenario_identificado'], $opcoes_cenarios, true)) {
+            $campos['cenario_identificado'] = '';
+        }
 
         if ($campos['nome'] === '') {
             $erros_form[] = 'Informe seu nome para continuar.';
@@ -82,6 +95,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $origemUrl = $scheme . '://' . $hostReq . $uriReq;
 
             try {
+                $detalhesLead = [
+                    'necessidade' => $campos['necessidade'],
+                    'observacao'  => $campos['observacao'],
+                ];
+                if ($campos['cenario_identificado'] !== '') {
+                    $detalhesLead['cenario_identificado'] = $campos['cenario_identificado'];
+                }
+
                 $leadRepo = new LeadRepository($pdo);
                 $leadRepo->salvarLead(
                     [
@@ -91,10 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         'whatsapp'      => $campos['whatsapp'],
                         'origem_url'    => $origemUrl,
                         'status_funil'  => 'Novo',
-                        'detalhes_json' => [
-                            'necessidade' => $campos['necessidade'],
-                            'observacao'  => $campos['observacao'],
-                        ],
+                        'detalhes_json' => $detalhesLead,
                     ],
                     'gestao_acesso_antecipado',
                     3
@@ -102,12 +120,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $form_enviado = true;
                 $campos = [
-                    'nome'        => '',
-                    'empresa'     => '',
-                    'whatsapp'    => '',
-                    'email'       => '',
-                    'necessidade' => 'Visão completa',
-                    'observacao'  => '',
+                    'nome'                 => '',
+                    'empresa'              => '',
+                    'whatsapp'             => '',
+                    'email'                => '',
+                    'necessidade'          => 'Visão completa',
+                    'cenario_identificado' => '',
+                    'observacao'           => '',
                 ];
             } catch (Throwable $e) {
                 $erros_form[] = 'Não foi possível registrar seu cadastro agora. Tente novamente em instantes ou chame diretamente no WhatsApp.';
@@ -332,6 +351,32 @@ include 'includes/header.php';
 
 <section class="py-5 bg-light" id="formulario">
     <div class="container py-4">
+        <div class="row justify-content-center mb-4">
+            <div class="col-lg-10">
+                <div class="text-center mb-3">
+                    <h3 class="h4 fw-bold mb-1" style="color: #001C3E;">Você se identifica com algum destes cenários?</h3>
+                    <p class="text-muted small mb-0">Clique no que mais parece com sua rotina (opcional) para agilizar nossa conversa — ou vá direto ao formulário.</p>
+                </div>
+                <div class="row g-3">
+                    <?php foreach ($opcoes_cenarios as $cenario):
+                        $selecionado = ($campos['cenario_identificado'] === $cenario);
+                    ?>
+                        <div class="col-md-6">
+                            <button type="button"
+                                    class="cenario-card w-100 h-100 text-start p-3 rounded-3<?php echo $selecionado ? ' is-selected' : ''; ?>"
+                                    data-cenario="<?php echo htmlspecialchars($cenario, ENT_QUOTES, 'UTF-8'); ?>"
+                                    aria-pressed="<?php echo $selecionado ? 'true' : 'false'; ?>">
+                                <span class="d-flex align-items-start gap-2">
+                                    <i class="bi bi-check-circle-fill cenario-card-icon flex-shrink-0"></i>
+                                    <span class="small fw-medium"><?php echo htmlspecialchars($cenario, ENT_QUOTES, 'UTF-8'); ?></span>
+                                </span>
+                            </button>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </div>
+
         <div class="row justify-content-center">
             <div class="col-lg-8">
                 <div class="card border-0 shadow-lg p-4 p-md-5" style="border-radius: 16px;">
@@ -369,6 +414,8 @@ include 'includes/header.php';
                         <?php endif; ?>
 
                         <form method="POST" action="gestao.php#formulario" novalidate>
+                            <input type="hidden" id="cenario_identificado" name="cenario_identificado"
+                                   value="<?php echo htmlspecialchars($campos['cenario_identificado'], ENT_QUOTES, 'UTF-8'); ?>">
                             <!-- Honeypot anti-spam -->
                             <div style="position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden;" aria-hidden="true">
                                 <label for="website_url">Não preencha este campo</label>

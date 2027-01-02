@@ -126,3 +126,33 @@ document.addEventListener("DOMContentLoaded", function() {
     window.addEventListener('resize', atualizarBotoes);
     atualizarBotoes();
 });
+
+// 5. CARDS DE IDENTIFICAÇÃO DE CENÁRIO (gestao.php)
+document.addEventListener("DOMContentLoaded", function() {
+    const cards = document.querySelectorAll('.cenario-card');
+    const campoHidden = document.getElementById('cenario_identificado');
+    const campoNome = document.getElementById('nome');
+    if (!cards.length || !campoHidden) return;
+
+    cards.forEach(function(card) {
+        card.addEventListener('click', function() {
+            const valor = card.getAttribute('data-cenario') || '';
+
+            cards.forEach(function(outro) {
+                outro.classList.remove('is-selected');
+                outro.setAttribute('aria-pressed', 'false');
+            });
+
+            card.classList.add('is-selected');
+            card.setAttribute('aria-pressed', 'true');
+            campoHidden.value = valor;
+
+            if (campoNome) {
+                campoNome.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(function() {
+                    campoNome.focus({ preventScroll: true });
+                }, 400);
+            }
+        });
+    });
+});
